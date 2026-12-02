@@ -8,12 +8,19 @@ import { parseCookies, getRawParam, subDomainIndex, detectBot } from '../trackin
 import { lpForPath, runningExperiment, pickVariant } from '../tracking/edge/experiments.js';
 
 const SKIP = /^\/(tracker|api\/|dash|scripts\/)/;
-const PRIVATE = /^\/(functions|tracking|automation|variants|\.claude|\.git)(\/|$)|^\/(README\.md|\.gitignore|\.dev\.vars)$|\.md$/i;
+const PRIVATE = /^\/(functions|tracking|automation|variants|lps-inativas|\.claude|\.git)(\/|$)|^\/(README\.md|\.gitignore|\.dev\.vars)$|\.md$/i;
 const COOKIE_MAX_AGE = 34560000; // 400 days
 
 export async function onRequest(context) {
   const { request, next } = context;
   const url = new URL(request.url);
+  // The seasonal page is archived. A temporary redirect keeps its URL reusable.
+  if ((request.method === 'GET' || request.method === 'HEAD') &&
+      /^\/black-friday(?:\/index\.html|\/)?$/.test(url.pathname)) {
+    const booking = new URL('https://alkimi-site.pages.dev/book/', url);
+    booking.search = url.search;
+    return Response.redirect(booking, 302);
+  }
 
   // The repo root is the site root: keep source, docs and variant files off the public site.
   // (Variant files are only served through the experiment, never directly.)
