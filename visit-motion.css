@@ -1,0 +1,31 @@
+/* The normal Visit layout remains available without scroll animation. */
+.visit__stage{width:100%}
+.visit.is-visit-scroll{display:block;height:calc(205svh - var(--visit-top,0px));min-height:0;padding:0;overflow:visible}
+.visit.is-visit-scroll .visit__stage{position:sticky;top:var(--visit-top,0px);display:flex;align-items:center;height:calc(100svh - var(--visit-top,0px));padding:32px 0;overflow:clip}
+.visit.is-visit-scroll .visit__shade{opacity:var(--visit-shade,.28)}
+.visit.is-visit-scroll [data-visit-step]{opacity:var(--visit-opacity,0);visibility:hidden;transform:translate3d(0,var(--visit-y,24px),0);will-change:transform,opacity}
+.visit.is-visit-scroll .visit__facts{border-color:var(--visit-rule,transparent)}
+.visit.is-visit-scroll .preview-message{max-width:740px;margin:20px 0 0;font-size:12px;line-height:1.5}
+.visit.is-visit-scroll .button:hover{transform:translate3d(0,calc(var(--visit-y,0px) - 3px),0)}
+.visit.is-visit-compact .visit__stage{padding:20px 0}
+.visit.is-visit-compact .eyebrow{margin-bottom:10px;font-size:9px}
+.visit.is-visit-compact h2{font-size:clamp(44px,5.2vw,68px)}
+.visit.is-visit-compact .visit__content>p:not(.eyebrow):not(.preview-message){max-width:720px;margin-top:14px;font-size:13px;line-height:1.45}
+.visit.is-visit-compact .visit__facts{gap:14px;margin-top:16px;padding:12px 0}
+.visit.is-visit-compact .visit__facts strong{font-size:14px}
+.visit.is-visit-compact .visit__facts span{font-size:10px}
+.visit.is-visit-compact .visit__actions{gap:18px;margin-top:18px}
+.visit.is-visit-compact .preview-message{margin-top:14px;font-size:11px;line-height:1.45}
+@media(max-width:580px){
+  .visit.is-visit-scroll .visit__stage{padding:24px 0}
+  .visit.is-visit-scroll .preview-message{font-size:11px}
+  .visit.is-visit-compact .visit__facts>div{min-width:92px}
+  .visit.is-visit-compact .visit__facts span{font-size:9px}
+  .visit.is-visit-compact .visit__actions .link-arrow{font-size:9px}
+}
+@media print{
+  .visit.is-visit-scroll{height:auto;padding:70px 0}
+  .visit.is-visit-scroll .visit__stage{position:static;height:auto;padding:0;overflow:visible}
+  .visit.is-visit-scroll [data-visit-step]{visibility:visible!important;opacity:1!important;transform:none;will-change:auto}
+  .visit.is-visit-scroll .visit__facts{border-color:rgba(255,255,255,.25)}
+}

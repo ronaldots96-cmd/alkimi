@@ -1,0 +1,25 @@
+/* Approved album option 04. Scoped to Home; the comparison page stays intact. */
+.academy--rails.is-scroll-scene{height:calc(100svh - var(--academy-top,83px) + var(--academy-rails-travel,6000px))}
+.academy--rails.is-scroll-scene .academy__photos{position:absolute;inset:0;z-index:1}
+.academy--rails .academy__snapshot{padding:0;background:none;box-shadow:none}
+.academy--rails .academy__snapshot img{width:100%;height:auto;object-fit:contain;object-position:center;border-radius:18px}
+.academy--rails .academy__snapshot figcaption{font-size:10px;letter-spacing:.07em;height:24px;line-height:24px}
+.academy--rails.is-scroll-scene .academy__snapshot{transform-origin:center;pointer-events:none;will-change:transform,opacity}
+.academy--rails.is-scroll-scene .academy__emblem{will-change:left,top,width}
+.academy--rails.is-scroll-scene .academy__copy{bottom:27px}
+.academy--rails:not(.is-scroll-scene) .academy__photos{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:start}
+.academy--rails:not(.is-scroll-scene) .academy__snapshot{position:static;opacity:1;transform:none}
+@media(min-width:901px){.academy--rails .academy__summary-title strong{display:inline}}
+@media(max-width:900px){.academy--rails:not(.is-scroll-scene) .academy__photos{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}}
+@media(max-width:580px){
+ .academy--rails .academy__snapshot img{border-radius:14px}
+ .academy--rails .academy__snapshot figcaption{font-size:7px;letter-spacing:.02em;height:20px;line-height:20px}
+ .academy--rails.is-scroll-scene .academy__copy{bottom:28px}
+ .academy--rails.is-scroll-scene .academy__copy p{font-size:11px;line-height:1.45}
+ .academy--rails:not(.is-scroll-scene) .academy__photos{gap:18px 12px}
+}
+@media print{
+ .academy--rails.is-scroll-scene{height:auto!important}
+ .academy--rails.is-scroll-scene .academy__photos{position:static;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;clip-path:none!important}
+ .academy--rails.is-scroll-scene .academy__snapshot{position:static!important;width:100%!important;opacity:1!important;transform:none!important}
+}

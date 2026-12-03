@@ -1,0 +1,63 @@
+/* Selected film direction: centered carousel with editorial type and restrained motion. */
+.class-films{padding:76px 0 44px;background:var(--ink);color:var(--white);overflow:clip}
+.class-films__heading{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,.38fr);gap:40px;align-items:end;margin-bottom:46px}
+.class-films__heading .eyebrow{margin-bottom:24px}
+.practice-page .class-films h2{font-size:clamp(68px,8.2vw,124px);line-height:.88}
+.class-films h2>span,.class-films h2>strong{display:block}
+.class-films__intro{padding-bottom:4px}
+.class-films__intro>p{font-weight:300;font-size:clamp(24px,2.4vw,36px);line-height:1.16;letter-spacing:-.055em;margin:0 0 22px}
+.class-films__intro>span{display:block;font-size:12px;line-height:1.7;color:var(--quiet)}
+.class-films__carousel{max-width:1240px;margin-inline:auto}
+.class-films__viewport{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;padding-bottom:12px;touch-action:pan-y pinch-zoom}
+.class-films__track{display:flex;gap:28px;align-items:start}
+.class-films__slide{flex:0 0 40%;min-width:0;scroll-snap-align:center}
+.class-films__card{max-width:360px;margin-inline:auto!important;min-width:0;transform-origin:50% 60%}
+.class-films__frame{position:relative;overflow:hidden;border-radius:18px;background:#080908;isolation:isolate}
+.class-films__video{display:block;width:100%;height:auto;aspect-ratio:406/720;object-fit:contain;background:#080908}
+.class-films__card figcaption{display:flex;flex-direction:column;gap:5px;margin-top:17px;font-size:11px;font-weight:500;line-height:1.5;letter-spacing:.03em;text-transform:uppercase}
+.class-films__card figcaption>span:last-child{color:var(--quiet);font-size:9px;letter-spacing:.08em}
+.class-films__carousel.is-ready .class-films__viewport{overflow:hidden;padding-bottom:0;scroll-snap-type:none}
+.class-films__carousel.is-ready .class-films__track{gap:0;margin-left:-28px}
+.class-films__carousel.is-ready .class-films__slide{padding-left:28px;scroll-snap-align:none}
+.class-films__carousel.is-ready .class-films__card{opacity:.48;transform:scale(.9);transition:opacity .45s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
+.class-films__carousel.is-ready .is-selected .class-films__card,.class-films__carousel.is-ready .class-films__slide:focus-within .class-films__card{opacity:1;transform:none}
+.class-films__slide.is-playing .class-films__card{transition:none}
+.class-films__launch{position:absolute;inset:0 0 62px;display:grid;place-items:center;width:100%;padding:0;border:0;background:none;color:var(--white);cursor:grab;touch-action:pan-y pinch-zoom}
+.class-films__launch>span{display:grid;place-items:center;width:72px;height:72px;border:1px solid rgba(255,255,255,.8);border-radius:50%;background:rgba(16,17,15,.4);transition:background .25s,border-color .25s}
+.class-films__launch:hover>span,.class-films__launch:focus-visible>span{background:var(--white);color:var(--ink);border-color:var(--white)}
+.class-films__launch .icon{font-size:26px;fill:currentColor;stroke-width:1px}
+.class-films__controls{display:none;justify-content:space-between;align-items:center;gap:20px;padding-top:20px;margin-top:28px;border-top:1px solid var(--line)}
+.is-ready .class-films__controls{display:flex}
+.class-films__controls>p{margin:0;min-width:104px;font-size:11px;letter-spacing:.12em}
+.class-films__dots,.class-films__arrows{display:flex;gap:8px}
+.class-films__dots button{display:grid;place-items:center;width:44px;height:44px;padding:0;background:none;border:0;color:inherit}
+.class-films__dots button>span{width:6px;height:6px;border:1px solid currentColor;border-radius:50%;transition:background .25s,transform .25s}
+.class-films__dots button[aria-pressed=true]>span{background:currentColor;transform:scale(1.5)}
+.class-films__arrows button{display:grid;place-items:center;width:48px;height:48px;padding:0;border:1px solid var(--line);border-radius:50%;background:none;color:inherit;transition:background .25s,color .25s}
+.class-films__arrows button:hover{background:var(--white);color:var(--ink)}
+.class-films__arrows button:disabled{opacity:.25;cursor:default}
+.class-films__arrows .icon{font-size:20px}
+.class-films__hint{font-size:10px;line-height:1.6;letter-spacing:.025em;color:var(--quiet);max-width:1240px;margin:16px auto 0}
+.class-films__hint-mobile{display:none}
+/* Entrance lives outside the carousel track. Playback has no parallax or hover lift. */
+.class-films.has-film-entrance .class-films__heading .eyebrow,.class-films.has-film-entrance h2>span,.class-films.has-film-entrance h2>strong,.class-films.has-film-entrance .class-films__intro,.class-films.has-film-entrance .class-films__entrance{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.class-films.has-film-entrance h2>span{transition-delay:.06s}
+.class-films.has-film-entrance h2>strong{transition-delay:.12s}
+.class-films.has-film-entrance .class-films__intro{transition-delay:.18s}
+.class-films.has-film-entrance .class-films__entrance{transition-delay:.2s}
+.class-films.has-film-entrance.is-heading-visible .class-films__heading .eyebrow,.class-films.has-film-entrance.is-heading-visible h2>span,.class-films.has-film-entrance.is-heading-visible h2>strong,.class-films.has-film-entrance.is-heading-visible .class-films__intro,.class-films.has-film-entrance.is-media-visible .class-films__entrance{opacity:1;transform:none}
+.class-films.has-film-entrance:focus-within .class-films__entrance,.class-films.has-film-entrance:focus-within .class-films__heading *{opacity:1;transform:none;transition:none}
+@media(max-width:900px){
+ .class-films{padding-top:60px}.class-films__heading{grid-template-columns:minmax(0,1fr) 200px;gap:24px;margin-bottom:36px}.practice-page .class-films h2{font-size:clamp(64px,9.4vw,94px)}.class-films__intro>p{font-size:27px}.class-films__intro>span{font-size:11px}
+ .class-films__slide{flex-basis:46%}.class-films__card{max-width:320px}.class-films__track{gap:22px}.class-films__carousel.is-ready .class-films__track{margin-left:-22px}.class-films__carousel.is-ready .class-films__slide{padding-left:22px}
+}
+@media(max-width:700px){
+ .class-films{padding:48px 0 26px}.class-films__heading{grid-template-columns:1fr;gap:24px;margin-bottom:30px}.class-films__heading .eyebrow{font-size:9px;margin-bottom:22px}.practice-page .class-films h2{font-size:clamp(54px,14.2vw,84px)}
+ .class-films__intro{padding:0}.class-films__intro>p{font-size:17px;line-height:1.4;letter-spacing:-.035em;margin-bottom:12px}.class-films__intro>p br{display:none}.class-films__intro>p br:after{content:' '}.class-films__intro>span{font-size:11px}.class-films__intro>span br{display:none}
+ .class-films__slide{flex-basis:74%}.class-films__card{max-width:290px}.class-films__frame{border-radius:14px}.class-films__card figcaption{font-size:10px;margin-top:14px}.class-films__card figcaption>span:last-child{font-size:8px}
+ .class-films__track{gap:16px}.class-films__carousel.is-ready .class-films__track{margin-left:-16px}.class-films__carousel.is-ready .class-films__slide{padding-left:16px}.class-films__carousel.is-ready .class-films__card{transform:scale(.94);opacity:.5}.class-films__carousel.is-ready .is-selected .class-films__card,.class-films__carousel.is-ready .class-films__slide:focus-within .class-films__card{transform:none;opacity:1}
+ .class-films__launch>span{width:60px;height:60px}.class-films__launch .icon{font-size:23px}.class-films__controls{gap:8px;padding-top:14px;margin-top:22px}.class-films__controls>p{min-width:60px;font-size:10px;letter-spacing:.08em}.class-films__dots{gap:0}.class-films__arrows{gap:6px}.class-films__arrows button{width:44px;height:44px}
+ .class-films__hint{font-size:9px;margin-top:10px}.class-films__hint-desktop{display:none}.class-films__hint-mobile{display:inline}
+}
+@media(max-width:360px){.class-films__controls>p{min-width:0;font-size:9px;letter-spacing:0}.class-films__dots{gap:0}.class-films__arrows{gap:4px}}
+@media(prefers-reduced-motion:reduce){.class-films *{transition:none!important;scroll-behavior:auto!important}.class-films.has-film-entrance .class-films__heading *,.class-films.has-film-entrance .class-films__entrance{opacity:1;transform:none}.class-films__viewport{scroll-snap-type:none}}

@@ -1,0 +1,201 @@
+/* The existing editorial layout is the no-JS / reduced-motion fallback. */
+.academy .academy__headlines{font-size:clamp(36px,5.8vw,88px);line-height:1}
+.academy__phrase+.academy__phrase{margin-top:.4em}
+.academy__summary-title{margin:0 0 22px;font-size:clamp(25px,2.5vw,38px);font-weight:600;line-height:1.08;letter-spacing:-.055em;text-transform:uppercase}
+.academy__summary-title span{display:block;width:max-content;max-width:100%}
+.academy__interludes{display:none}
+.academy.is-scroll-scene{height:calc(320svh + var(--academy-extra-scroll,0px) + var(--academy-album-scroll,0px) + var(--academy-photo-scroll,0px));padding:0;overflow:visible}
+.academy.is-scroll-scene .academy__stage{position:sticky;top:var(--academy-top,90px);height:calc(100svh - var(--academy-top,90px));overflow:clip;background:var(--academy-stage-background,#10110f)}
+.academy.is-scroll-scene .academy__interludes{position:absolute;inset:0;display:block;pointer-events:none}
+.academy.is-scroll-scene .academy__interlude{position:absolute;inset:0;will-change:opacity}
+.academy.is-scroll-scene .academy__interlude::after{content:'';position:absolute;inset:0;pointer-events:none}
+.academy.is-scroll-scene .academy__interlude--kids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:8px}
+.academy.is-scroll-scene .academy__kids-frame{position:relative;min-width:0;height:100%;overflow:hidden}
+.academy.is-scroll-scene .academy__kids-frame>picture{display:block;width:100%;height:100%}
+.academy.is-scroll-scene .academy__kids-frame::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.65),rgba(0,0,0,.3) 21%,transparent 43%)}
+.academy.is-scroll-scene .academy__kids-frame:nth-child(2){opacity:var(--academy-kids-2-opacity,0);transform:translateY(var(--academy-kids-2-y,64px))}
+.academy.is-scroll-scene .academy__kids-frame:nth-child(3){opacity:var(--academy-kids-3-opacity,0);transform:translateY(var(--academy-kids-3-y,64px))}
+.academy.is-scroll-scene .academy__interlude--advanced{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:8px}
+.academy.is-scroll-scene .academy__advanced-frame{position:relative;min-width:0;height:100%;overflow:hidden}
+.academy.is-scroll-scene .academy__advanced-frame>picture{display:block;width:100%;height:100%}
+.academy.is-scroll-scene .academy__advanced-frame::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.65),rgba(0,0,0,.3) 21%,transparent 43%)}
+.academy.is-scroll-scene .academy__advanced-frame:nth-child(2){opacity:var(--academy-advanced-2-opacity,0);transform:translateY(var(--academy-advanced-2-y,64px))}
+.academy.is-scroll-scene .academy__advanced-frame:nth-child(3){opacity:var(--academy-advanced-3-opacity,0);transform:translateY(var(--academy-advanced-3-y,64px))}
+.academy.is-scroll-scene .academy__interlude--kids{opacity:var(--academy-kids-opacity,0)}
+.academy.is-scroll-scene .academy__interlude--advanced{opacity:var(--academy-advanced-opacity,0)}
+.academy.is-scroll-scene .academy__interlude img{width:100%;height:100%;object-fit:cover}
+.academy.is-scroll-scene .academy__interlude--kids img{object-position:50% 50%}
+.academy.is-scroll-scene .academy__interlude--advanced img{object-position:50% 50%}
+/* First desktop photo test: one landscape edit; the mobile portrait stays original. */
+@media(min-width:901px){
+  .academy.is-scroll-scene .academy__interlude--kids-single{display:block;gap:0;padding:0}
+  .academy.is-scroll-scene .academy__interlude--kids-single .academy__kids-frame{width:100%;background:var(--ink)}
+  .academy.is-scroll-scene .academy__interlude--kids-single img{object-fit:cover;object-position:50% 55%}
+}
+/* Preserve heads and feet on wide, low desktop viewports. */
+@media(min-width:901px) and (min-aspect-ratio:12/5){
+  .academy.is-scroll-scene .academy__interlude--kids-single img{object-fit:contain}
+}
+@media(min-width:901px){
+  .academy.is-scroll-scene .academy__interlude--advanced-single{display:block;gap:0;padding:0}
+  .academy.is-scroll-scene .academy__interlude--advanced-single .academy__advanced-frame{width:100%;background:var(--ink)}
+  .academy.is-scroll-scene .academy__interlude--advanced-single img{object-fit:cover;object-position:50% 40%}
+}
+@media(min-width:901px) and (min-aspect-ratio:12/5){
+  .academy.is-scroll-scene .academy__interlude--advanced-single img{object-fit:contain}
+}
+.academy.is-scroll-scene .academy__scene{position:relative;z-index:1;height:100%}
+.academy.is-scroll-scene .academy__intro,.academy.is-scroll-scene .academy__summary{display:contents}
+.academy.is-scroll-scene .academy__label{position:absolute;top:26px;left:0;margin:0;opacity:var(--academy-label-opacity,0)}
+.academy.is-scroll-scene .academy__headlines{position:absolute;inset:0;width:100%;height:100%;margin:0;font-size:clamp(72px,8.3vw,132px);line-height:.96;pointer-events:none}
+.academy.is-scroll-scene .academy__phrase{position:absolute;top:0;left:0;width:max-content;max-width:100%;margin:0;transform-origin:top left;will-change:transform,opacity}
+.academy.is-scroll-scene [data-academy-phrase=first]{opacity:var(--academy-first-opacity,0);transform:var(--academy-first-transform,none);color:var(--academy-first-color,#fff);text-shadow:var(--academy-first-shadow,none)}
+.academy.is-scroll-scene [data-academy-phrase=second]{opacity:var(--academy-second-opacity,0);transform:var(--academy-second-transform,none);color:var(--academy-second-color,#fff);text-shadow:var(--academy-second-shadow,none)}
+.academy.is-scroll-scene .academy__summary-title{position:absolute;top:var(--academy-summary-top,56px);left:0;width:70%;margin:0;font-size:clamp(38px,4.6vw,70px);line-height:1.03;opacity:var(--academy-summary-opacity,0);transform:var(--academy-summary-transform,none);transform-origin:top left;will-change:transform,opacity}
+.academy.is-scroll-scene .academy__summary-title span{position:relative;left:50%;display:block;width:max-content;max-width:none;transform:translateX(-50%);white-space:nowrap}
+.academy.is-scroll-scene .academy__copy{position:absolute;top:17%;right:0;width:27%;opacity:var(--academy-copy-opacity,0);transform:translateY(var(--academy-copy-y,18px));will-change:transform,opacity}
+.academy.is-scroll-scene .academy__copy p{max-width:350px;margin:0 0 14px;font-size:clamp(14px,1.1vw,17px);line-height:1.55}
+.academy.is-scroll-scene .academy__copy p:last-child{margin-bottom:0}
+.academy.is-scroll-scene .academy__gallery{position:absolute;display:block;inset:0;min-height:0;pointer-events:none}
+.academy.is-scroll-scene .academy__team{position:absolute;top:39%;left:0;bottom:auto;width:76%;height:52%;border:0;opacity:var(--academy-team-opacity,0);transform:var(--academy-team-transform,none);transform-origin:50% 80%;will-change:transform,opacity}
+.academy.is-scroll-scene .academy__space{position:absolute;top:55%;right:0;bottom:auto;left:auto;width:43%;height:34%;margin:0;border:8px solid #fff;opacity:var(--academy-space-opacity,0);transform:var(--academy-space-transform,none);transform-origin:50% 80%;will-change:transform,opacity}
+.academy.is-scroll-scene .academy__gallery img{transform:scale(var(--academy-image-scale,1));will-change:transform}
+.academy.is-scroll-scene .academy__gallery figcaption{font-size:9px;letter-spacing:.1em}
+
+@media(max-width:900px){
+  .academy.is-scroll-scene .academy__interlude--advanced{display:block;padding:0}
+  .academy.is-scroll-scene .academy__interlude--advanced:not(.academy__interlude--advanced-single) .academy__advanced-frame:not(:nth-child(2)){display:none}
+  .academy.is-scroll-scene .academy__advanced-frame:nth-child(2){opacity:1;transform:none}
+  .academy.is-scroll-scene .academy__advanced-frame::after{display:none}
+  .academy.is-scroll-scene .academy__interlude--advanced::after{background:linear-gradient(180deg,rgba(0,0,0,.82),rgba(0,0,0,.60) 30%,rgba(0,0,0,.08) 55%,transparent 75%)}
+  .academy.is-scroll-scene .academy__interlude--advanced img{object-position:50% 10%}
+  .academy.is-scroll-scene .academy__interlude--kids{display:block;padding:0}
+  .academy.is-scroll-scene .academy__kids-frame:not(:first-child){display:none}
+  .academy.is-scroll-scene{height:calc(310svh + var(--academy-extra-scroll,0px) + var(--academy-album-scroll,0px) + var(--academy-photo-scroll,0px))}
+  .academy.is-scroll-scene .academy__headlines{font-size:clamp(56px,8vw,80px)}
+  .academy.is-scroll-scene .academy__summary-title{width:100%;font-size:clamp(36px,5.8vw,60px)}
+  .academy.is-scroll-scene .academy__team{top:32%;width:86%;height:43%}
+  .academy.is-scroll-scene .academy__space{top:51%;width:49%;height:28%;border-width:7px}
+  .academy.is-scroll-scene .academy__copy{top:auto;bottom:24px;left:0;right:auto;width:100%;max-width:620px}
+  .academy.is-scroll-scene .academy__copy p{max-width:none;font-size:14px;line-height:1.5;margin-bottom:9px}
+}
+@media(max-width:580px){
+  .academy.is-scroll-scene{height:calc(300svh + var(--academy-extra-scroll,0px) + var(--academy-album-scroll,0px) + var(--academy-photo-scroll,0px))}
+  .academy.is-scroll-scene .academy__interlude--kids img{object-position:50% 50%}
+  .academy.is-scroll-scene .academy__interlude--advanced img{object-position:50% 50%}
+  .academy.is-scroll-scene .academy__interlude--advanced::after{background:linear-gradient(180deg,rgba(0,0,0,.87),rgba(0,0,0,.55) 26%,transparent 58%)}
+  .academy.is-scroll-scene .academy__label{top:22px;font-size:9px}
+  .academy.is-scroll-scene .academy__headlines{font-size:clamp(34px,11vw,62px)}
+  .academy.is-scroll-scene .academy__summary-title{font-size:clamp(28px,8.6vw,44px)}
+  .academy.is-scroll-scene .academy__team{top:29%;width:100%;height:31%}
+  .academy.is-scroll-scene .academy__space{top:50%;width:72%;height:24%;border-width:6px}
+  .academy.is-scroll-scene .academy__copy{bottom:25px}
+  .academy.is-scroll-scene .academy__copy p{font-size:13px;line-height:1.5}
+  .academy.is-scroll-scene .academy__gallery figcaption{bottom:8px;left:8px;font-size:7px;padding:6px 7px}
+  .academy.is-scroll-scene .academy__team figcaption{top:10px;bottom:auto}
+}
+@media(max-height:740px) and (min-width:901px){
+  .academy.is-scroll-scene .academy__copy{top:14%}
+  .academy.is-scroll-scene .academy__copy p{font-size:13px;line-height:1.45;margin-bottom:10px}
+}
+@media(max-height:740px) and (max-width:900px){
+  .academy.is-scroll-scene .academy__copy p{font-size:12px;line-height:1.45}
+}
+@media(max-height:740px) and (max-width:580px){
+  .academy.is-scroll-scene .academy__team{top:32%;height:29%}
+  .academy.is-scroll-scene .academy__space{top:52%;height:21%}
+}
+@media print{
+  .academy.is-scroll-scene .academy__interludes{display:none}
+  .academy.is-scroll-scene{height:auto;padding:80px 0}
+  .academy.is-scroll-scene .academy__stage{position:static;height:auto;overflow:visible}
+  .academy.is-scroll-scene .academy__scene{height:auto}
+  .academy.is-scroll-scene .academy__intro,.academy.is-scroll-scene .academy__summary{display:block}
+  .academy.is-scroll-scene .academy__label,.academy.is-scroll-scene .academy__headlines,.academy.is-scroll-scene .academy__phrase,.academy.is-scroll-scene .academy__summary-title,.academy.is-scroll-scene .academy__copy,.academy.is-scroll-scene .academy__gallery,.academy.is-scroll-scene .academy__team,.academy.is-scroll-scene .academy__space{position:static;width:100%;height:auto;opacity:1;transform:none;margin:0 0 24px;will-change:auto}
+}
+
+/* The closing chapter: an assembled symbol, surrounded by life on the mat. */
+.academy .academy__summary-title{font-weight:300}
+.academy .academy__summary-title strong{font-weight:600}
+.academy .academy__summary-title span{width:100%}
+.academy__album{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding:30px 0}
+.academy__emblem{grid-column:1/-1;justify-self:center;width:180px;margin:0 0 22px;color:#10110f}
+.academy__mark{display:block;width:100%;height:auto;overflow:visible;fill:currentColor}
+.academy__mark [data-mark-piece]{transform-origin:110px 61px}
+.academy__mark-ghost{display:none}
+.academy__snapshot{display:grid;grid-template-rows:minmax(0,1fr) 21px;aspect-ratio:4/3;min-width:0;margin:0;padding:7px 7px 0;background:#fff;box-shadow:0 10px 28px rgba(0,0,0,.13),0 1px 3px rgba(0,0,0,.12)}
+.academy__snapshot img{display:block;width:100%;height:100%;min-height:0;object-fit:cover}
+.academy__snapshot figcaption{align-self:center;overflow:hidden;color:#373832;font-size:9px;font-weight:500;line-height:1;letter-spacing:.09em;text-overflow:ellipsis;text-transform:uppercase;white-space:nowrap}
+.academy.is-scroll-scene .academy__label{display:none}
+.academy.is-scroll-scene .academy__summary-title{z-index:4;width:100%;font-size:clamp(72px,8.2vw,132px);font-weight:300;line-height:.98;letter-spacing:-.055em;text-align:center;transform-origin:top center;pointer-events:none}
+.academy.is-scroll-scene .academy__summary-title span{white-space:nowrap}
+.academy.is-scroll-scene .academy__copy{z-index:4;top:auto;bottom:18px;left:50%;right:auto;width:min(100%,660px);max-width:none;padding-top:8px;background:#fff;text-align:center;transform:translate3d(-50%,var(--academy-copy-y,18px),0)}
+.academy.is-scroll-scene .academy__copy p{max-width:none;margin:0 0 5px;font-size:clamp(12px,1vw,14px);line-height:1.5}
+.academy.is-scroll-scene .academy__album{position:absolute;display:block;inset:0;padding:0;opacity:var(--album-opacity,0);pointer-events:none}
+.academy.is-scroll-scene .academy__emblem{position:absolute;z-index:3;top:54%;left:50%;width:clamp(160px,20vw,280px);margin:0;transform:translate(-50%,-50%)}
+.academy.is-scroll-scene .academy__mark-ghost{display:block;opacity:var(--mark-ghost-opacity,0)}
+.academy.is-scroll-scene .academy__mark-complete{opacity:var(--mark-complete-opacity,0)}
+.academy.is-scroll-scene [data-mark-piece]{will-change:transform,opacity}
+.academy.is-scroll-scene .academy__snapshot{position:absolute;z-index:2;left:var(--photo-left);top:var(--photo-top);width:var(--photo-width);height:var(--photo-height);aspect-ratio:auto;opacity:0;will-change:transform,opacity}
+.academy__snapshot--team{--photo-left:1%;--photo-top:27%;--photo-width:27%;--photo-height:26%}
+.academy__snapshot--kids{--photo-left:78%;--photo-top:24%;--photo-width:20%;--photo-height:31%}
+.academy__snapshot--fundamentals{--photo-left:9%;--photo-top:59%;--photo-width:21%;--photo-height:28%}
+.academy__snapshot--women{--photo-left:73%;--photo-top:62%;--photo-width:25%;--photo-height:24%}
+.academy__snapshot--toddlers{--photo-left:30%;--photo-top:22%;--photo-width:17%;--photo-height:19%}
+.academy__snapshot--space{--photo-left:54%;--photo-top:22%;--photo-width:17%;--photo-height:19%}
+.academy__snapshot--kids img{object-position:50% 36%}
+.academy__snapshot--fundamentals img{object-position:50% 30%}
+.academy__snapshot--women img{object-position:50% 65%}
+@media(max-width:900px){
+  .academy__album{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .academy.is-scroll-scene .academy__summary-title{font-size:clamp(48px,10vw,86px)}
+  .academy.is-scroll-scene .academy__summary-title span{white-space:normal}
+  .academy.is-scroll-scene .academy__summary-title strong{display:block;white-space:nowrap}
+  .academy.is-scroll-scene .academy__emblem{top:49%;width:clamp(112px,22vw,170px)}
+  .academy.is-scroll-scene .academy__copy{bottom:16px;width:100%}
+  .academy__snapshot--team{--photo-left:1%;--photo-top:18%;--photo-width:47%;--photo-height:19%}
+  .academy__snapshot--kids{--photo-left:61%;--photo-top:18%;--photo-width:37%;--photo-height:22%}
+  .academy__snapshot--fundamentals{--photo-left:0%;--photo-top:43%;--photo-width:32%;--photo-height:24%}
+  .academy__snapshot--women{--photo-left:68%;--photo-top:43%;--photo-width:32%;--photo-height:24%}
+  .academy__snapshot--toddlers{--photo-left:5%;--photo-top:69%;--photo-width:44%;--photo-height:16%}
+  .academy__snapshot--space{--photo-left:53%;--photo-top:69%;--photo-width:44%;--photo-height:16%}
+  .academy__snapshot--toddlers img{object-position:50% 35%}
+}
+@media(max-width:580px){
+  .academy__album{gap:12px}
+  .academy__snapshot{padding:5px 5px 0;grid-template-rows:minmax(0,1fr) 18px}
+  .academy__snapshot figcaption{font-size:7px;letter-spacing:.035em}
+  .academy.is-scroll-scene .academy__summary-title{font-size:clamp(46px,13vw,76px)}
+  .academy.is-scroll-scene .academy__emblem{width:112px}
+}
+@media(max-height:740px) and (min-width:901px){
+  .academy.is-scroll-scene .academy__summary-title{font-size:clamp(72px,7.5vw,118px)}
+  .academy.is-scroll-scene .academy__emblem{width:190px}
+  .academy__snapshot--fundamentals{--photo-top:56%;--photo-height:23%}
+  .academy__snapshot--women{--photo-top:58%;--photo-height:20%}
+}
+@media(max-height:740px) and (min-width:581px) and (max-width:900px){
+  .academy.is-scroll-scene .academy__summary-title{font-size:clamp(44px,9.5vw,74px)}
+}
+@media(max-height:740px) and (max-width:900px){
+  .academy__snapshot--toddlers,.academy__snapshot--space{--photo-top:67%;--photo-height:14%}
+}
+@media print{
+  .academy.is-scroll-scene .academy__summary-title,.academy.is-scroll-scene .academy__copy{position:static;width:100%;opacity:1;transform:none;text-align:left}
+  .academy.is-scroll-scene .academy__album{position:relative;display:grid;inset:auto;opacity:1;gap:24px}
+  .academy.is-scroll-scene .academy__emblem{position:static;width:180px;transform:none}
+  .academy.is-scroll-scene .academy__snapshot{position:static;width:100%;height:180px;opacity:1!important;transform:none!important;break-inside:avoid}
+  .academy.is-scroll-scene [data-mark-piece],.academy.is-scroll-scene .academy__mark-ghost{display:none}
+  .academy.is-scroll-scene .academy__mark-complete{opacity:1}
+}
+
+/* Complete photographs: paper frames follow each image's natural proportion. */
+.academy__album{align-items:start}
+.academy__snapshot{display:block;aspect-ratio:auto}
+.academy__snapshot img{width:100%;height:auto;min-height:0;object-fit:contain;object-position:center}
+.academy__snapshot figcaption{display:block;height:21px;line-height:21px}
+.academy.is-scroll-scene .academy__snapshot{height:auto;aspect-ratio:auto}
+.academy.is-scroll-scene .academy__emblem{z-index:20}
+.academy.is-scroll-scene .academy__summary-title,.academy.is-scroll-scene .academy__copy{z-index:30}
+@media(max-width:580px){.academy__snapshot figcaption{height:18px;line-height:18px}}
+@media print{.academy.is-scroll-scene .academy__snapshot{height:auto;left:auto!important;top:auto!important;width:100%!important}}

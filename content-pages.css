@@ -1,0 +1,30 @@
+﻿/* Blog and legal pages use the institutional typography and navigation. */
+.content-page{background:#fff;color:var(--ink)}
+.content-page .site-header,.content-page .site-footer{background:var(--ink);color:var(--white)}
+.content-shell{padding-block:clamp(112px,11vw,164px) clamp(58px,8vw,112px)}
+.content-intro{margin-bottom:clamp(30px,5vw,56px)}
+.content-intro h1{max-width:18ch;margin:0;font-size:clamp(2.4rem,5.15vw,5.25rem);font-weight:400;line-height:1.04;letter-spacing:-.055em;overflow-wrap:anywhere}
+.content-intro time,.article-card time{display:block;color:#555950;font-size:.875rem}
+.content-intro time{margin-top:18px}
+.content-back{display:inline-block;margin-bottom:20px;font-size:.9rem;text-underline-offset:4px}
+.content-prose{max-width:62rem;margin-inline:auto;font-size:clamp(1rem,1.05vw,1.125rem);line-height:1.75;overflow-wrap:anywhere}
+.content-prose h2,.content-prose h3,.content-prose h4{margin:1.65em 0 .55em;line-height:1.22;letter-spacing:-.035em}
+.content-prose h2{font-size:clamp(1.45rem,2.6vw,2.15rem)}
+.content-prose h3{font-size:clamp(1.175rem,1.8vw,1.45rem)}
+.content-prose p,.content-prose ul,.content-prose ol{margin:0 0 1em}
+.content-prose li+li{margin-top:.25em}
+.content-prose a{text-decoration:underline;text-underline-offset:3px}
+.content-prose figure{margin:1.5em 0}
+.content-prose img{display:block;max-width:100%;height:auto;border-radius:12px}
+.content-cover{width:100%;max-height:540px;object-fit:cover;margin-bottom:32px}
+.article-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.5vw,34px)}
+.article-card{border:1px solid #e0e1da;border-radius:16px;overflow:hidden;background:#f8f9f5}
+.article-card a{display:block;height:100%;text-decoration:none}
+.article-card a:focus-visible{outline-offset:-4px}
+.article-card a:hover h2{text-decoration:underline;text-underline-offset:4px}
+.article-card img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.article-card a>div{padding:clamp(16px,2.3vw,30px)}
+.article-card h2{margin:.55em 0;font-size:clamp(1.2rem,2vw,1.65rem);font-weight:600;line-height:1.2;letter-spacing:-.035em}
+.article-card p{margin:0;color:#4e504b;font-size:.9375rem;line-height:1.6}
+@media(max-width:1050px){.article-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){.article-grid{grid-template-columns:minmax(0,1fr)}}

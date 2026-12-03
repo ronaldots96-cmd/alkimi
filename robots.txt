@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /auditoria/
+
+Sitemap: https://alkimijiujitsu.com/sitemap.xml
